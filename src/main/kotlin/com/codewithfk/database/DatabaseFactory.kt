@@ -1,5 +1,6 @@
 package com.codewithfk.database
 
+import com.codewithfk.configs.Env
 import com.codewithfk.database.migrations.updateOwnerPassword
 import com.codewithfk.model.Category
 import io.ktor.http.*
@@ -14,7 +15,7 @@ object DatabaseFactory {
         val driverClassName = "com.mysql.cj.jdbc.Driver"
         val jdbcURL = "jdbc:mysql://localhost:3306/food_delivery"
         val user = "root"
-        val password = "root"
+        val password = Env.require("DB_PASSWORD")
 
         try {
             Class.forName(driverClassName)
@@ -34,7 +35,8 @@ object DatabaseFactory {
                     NotificationsTable,
                     RiderLocationsTable,
                     DeliveryRequestsTable,
-                    RiderRejectionsTable
+                    RiderRejectionsTable,
+                    RevokedTokensTable
                 )
 
                 // Check if rider_id column exists

@@ -117,3 +117,11 @@ object OrderItemsTable : Table("order_items") {
     
     override val primaryKey = PrimaryKey(id)
 }
+
+/** Tokens that were signed out before they expired. */
+object RevokedTokensTable : Table("revoked_tokens") {
+    val jti = varchar("jti", 36)
+    val expiresAt = long("expires_at") // Epoch milliseconds
+
+    override val primaryKey = PrimaryKey(jti)
+}

@@ -1,5 +1,7 @@
 # 🍔 **Food Delivery App Backend Ktor**
 
+**WARNING** This repository should be kept private because it contains client-side secrets.
+
 Welcome to the **Food Delivery App Backend**! This project is a robust backend built with **Ktor** and designed to power a food delivery ecosystem comprising three main applications:
 
 1. **Customer App**: For users to explore restaurants, view menu items, place orders, and track deliveries.

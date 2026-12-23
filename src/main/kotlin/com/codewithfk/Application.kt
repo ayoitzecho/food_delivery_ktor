@@ -8,6 +8,7 @@ import com.codewithfk.database.migrateDatabase
 import com.codewithfk.database.seedDatabase
 import com.codewithfk.routs.*
 import com.codewithfk.services.FirebaseService
+import com.codewithfk.services.TokenService
 import com.codewithfk.utils.respondError
 import io.ktor.client.*
 import io.ktor.client.engine.cio.*
@@ -41,7 +42,9 @@ fun Application.module() {
             realm = "ktor.io"
             verifier(JwtConfig.verifier)
             validate { credential ->
-                if (credential.payload.getClaim("userId").asString() != null) {
+                val userId = credential.payload.getClaim("userId").asString()
+                val jti = credential.payload.id
+                if (userId != null && jti != null && !TokenService.isRevoked(jti)) {
                     JWTPrincipal(credential.payload)
                 } else null
             }

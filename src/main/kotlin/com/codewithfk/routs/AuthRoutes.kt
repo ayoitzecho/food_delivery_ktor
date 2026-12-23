@@ -3,15 +3,18 @@ package com.codewithfk.routs
 import com.codewithfk.JwtConfig
 import com.codewithfk.model.UserRole
 import com.codewithfk.services.AuthService
+import com.codewithfk.services.TokenService
 import com.codewithfk.utils.respondError
 import io.ktor.http.*
 import io.ktor.server.routing.*
 
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
+import io.ktor.server.auth.jwt.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import kotlinx.coroutines.runBlocking
+import java.util.*
 
 
 data class TokenRequest(val token: String)
@@ -90,6 +93,18 @@ fun Route.authRoutes() {
             } else {
                 call.respondError("Invalid token", status = HttpStatusCode.Unauthorized)
             }
+        }
+    }
+
+    authenticate {
+        post("/auth/logout") {
+            val payload = call.principal<JWTPrincipal>()!!.payload
+            TokenService.signOut(
+                userId = UUID.fromString(payload.getClaim("userId").asString()),
+                jti = payload.id,
+                expiresAt = payload.expiresAt
+            )
+            call.respond(mapOf("message" to "Signed out"))
         }
     }
 }
