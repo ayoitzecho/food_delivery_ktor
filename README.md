@@ -115,6 +115,7 @@ The backend follows a clean and modular structure:
 | POST   | `/auth/register` | Register a new user              |
 | POST   | `/auth/login`    | Login with email and password    |
 | POST   | `/auth/oauth`    | Login with Google or Facebook    |
+| POST   | `/auth/logout`   | Sign out of your account         |
 
 ### **Categories**
 | Method | Endpoint          | Description                     |
