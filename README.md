@@ -10,6 +10,9 @@ This backend is scalable, modular, and optimized for real-world deployment scena
 
 ---
 
+## 🆕 **Changes Made**
+- **Logout**: Secure logout revoking the active session token
+
 ## 🏗️ **Project Structure**
 
 The backend follows a clean and modular structure:
@@ -35,6 +38,7 @@ The backend follows a clean and modular structure:
 - **Email and Password Login**: Secure authentication using hashed passwords.
 - **OAuth Support**: Google and Facebook login integration.
 - **JWT-based Authentication**: Stateless and secure token-based authorization.
+- **Logout (NEW)**: Secure logout revoking the active session token
 
 ### **2. Categories**
 - Add and manage categories for restaurant menus (e.g., Fast Food, Desserts, Beverages).
