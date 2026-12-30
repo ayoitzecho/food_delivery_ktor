@@ -2,6 +2,7 @@ package com.codewithfk.services
 
 
 import com.codewithfk.JwtConfig
+import com.codewithfk.configs.GoogleAuthConfig
 import com.codewithfk.database.UsersTable
 import com.codewithfk.model.AuthProvider
 import com.codewithfk.model.UserRole
@@ -79,7 +80,10 @@ object AuthService {
         // Parse as JsonObject
         val jsonObject: JsonObject = Json.parseToJsonElement(responseBody).jsonObject
 
-        return if (response.status == HttpStatusCode.OK) {
+        // A token issued to another app is also valid, but must not be replayed here to sign in
+        val isForThisApp = jsonObject["aud"]?.jsonPrimitive?.content == GoogleAuthConfig.clientId
+
+        return if (response.status == HttpStatusCode.OK && isForThisApp) {
             val userInfo = jsonObject
             mapOf(
                 "email" to userInfo["email"]?.jsonPrimitive?.content.orEmpty(),

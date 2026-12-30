@@ -13,6 +13,10 @@ This backend is scalable, modular, and optimized for real-world deployment scena
 ## 🆕 **Changes Made**
 - **Logout**: Secure logout revoking the active session token
 
+## 🕷️ **Bug Fixes**
+- **Currency Patches**: Currency is now stored as an integer in minor units
+- **Stripe Integration**: On top of this, Stripe now posts exact payments
+
 ## 🏗️ **Project Structure**
 
 The backend follows a clean and modular structure:
@@ -56,7 +60,7 @@ The backend follows a clean and modular structure:
 - Manage menu items for restaurants:
   - **Name**
   - **Description**
-  - **Price**
+  - **Price** (an integer in US cents, like all amounts in the API)
   - **Optional AR metadata** for immersive product viewing.
 
 ### **5. Orders**

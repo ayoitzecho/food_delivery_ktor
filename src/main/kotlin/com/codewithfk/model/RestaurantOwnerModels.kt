@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 data class CreateMenuItemRequest(
     val name: String,
     val description: String,
-    val price: Double,
+    val price: Int, // Cents
     val imageUrl: String? = null,
     val category: String? = null,
     val isAvailable: Boolean = true
@@ -16,7 +16,7 @@ data class CreateMenuItemRequest(
 data class UpdateMenuItemRequest(
     val name: String? = null,
     val description: String? = null,
-    val price: Double? = null,
+    val price: Int? = null, // Cents
     val imageUrl: String? = null,
     val category: String? = null,
     val isAvailable: Boolean? = null
@@ -30,8 +30,8 @@ data class UpdateOrderStatusRequest(
 @Serializable
 data class RestaurantStatistics(
     val totalOrders: Int,
-    val totalRevenue: Double,
-    val averageOrderValue: Double,
+    val totalRevenue: Long, // Cents
+    val averageOrderValue: Long, // Cents
     val popularItems: List<PopularItem>,
     val ordersByStatus: Map<String, Int>,
     val revenueByDay: List<DailyRevenue>
@@ -42,13 +42,13 @@ data class PopularItem(
     val id: String,
     val name: String,
     val totalOrders: Int,
-    val revenue: Double
+    val revenue: Long // Cents
 )
 
 @Serializable
 data class DailyRevenue(
     val date: String,
-    val revenue: Double,
+    val revenue: Long, // Cents
     val orders: Int
 )
 

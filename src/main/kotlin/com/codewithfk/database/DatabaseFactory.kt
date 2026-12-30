@@ -1,6 +1,7 @@
 package com.codewithfk.database
 
 import com.codewithfk.configs.Env
+import com.codewithfk.database.migrations.convertPricesToCents
 import com.codewithfk.database.migrations.updateOwnerPassword
 import com.codewithfk.model.Category
 import io.ktor.http.*
@@ -38,6 +39,7 @@ object DatabaseFactory {
                     RiderRejectionsTable,
                     RevokedTokensTable
                 )
+                convertPricesToCents()
 
                 // Check if rider_id column exists
                 val riderIdExists = exec(
@@ -361,58 +363,58 @@ fun Application.seedDatabase() {
                         "Pizza Palace", listOf(
                             Triple(
                                 "Margherita Pizza", "Classic cheese pizza with fresh basil",
-                                Pair(12.99, "https://foodbyjonister.com/wp-content/uploads/2020/01/pizzadough18.jpg")
+                                Pair(1299, "https://foodbyjonister.com/wp-content/uploads/2020/01/pizzadough18.jpg")
                             ),
                             Triple(
                                 "Pepperoni Pizza", "Pepperoni, mozzarella, and marinara sauce",
                                 Pair(
-                                    14.99,
+                                    1499,
                                     "https://www.cobsbread.com/us/wp-content//uploads/2022/09/Pepperoni-pizza-850x630-1.png"
                                 )
                             ),
                             Triple(
                                 "Veggie Supreme", "Loaded with bell peppers, onions, and olives",
                                 Pair(
-                                    13.99,
+                                    1399,
                                     "https://www.thecandidcooks.com/wp-content/uploads/2022/07/california-veggie-pizza-feature.jpg"
                                 )
                             ),
                             Triple(
                                 "Special Pizza", "Classic cheese pizza with fresh basil",
                                 Pair(
-                                    21.99,
+                                    2199,
                                     "https://eatlanders.com/wp-content/uploads/2021/05/new-pizza-pic-e1672671486218.jpeg"
                                 )
                             ),
                             Triple(
                                 "Crown Crust Pizza", "Pepperoni, mozzarella, and marinara sauce",
-                                Pair(19.99, "https://wenewsenglish.pk/wp-content/uploads/2024/05/Recipe-1.jpg")
+                                Pair(1999, "https://wenewsenglish.pk/wp-content/uploads/2024/05/Recipe-1.jpg")
                             ),
                             Triple(
                                 "Thin Crust Supreme", "Loaded with bell peppers, onions, and olives",
                                 Pair(
-                                    18.99,
+                                    1899,
                                     "https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_4:3/k%2Farchive%2Fcb2e9502cd9da3468caa944e15527b19bce68a8e"
                                 )
                             ),
                             Triple(
                                 "Malai Boti Pizza", "Classic cheese pizza with fresh basil",
                                 Pair(
-                                    14.99,
+                                    1499,
                                     "https://www.tastekahani.com/wp-content/uploads/2022/05/71.Malai-Boti-Pizza.jpg"
                                 )
                             ),
                             Triple(
                                 "Tikka Pizza", "Pepperoni, mozzarella, and marinara sauce",
                                 Pair(
-                                    16.99,
+                                    1699,
                                     "https://onestophalal.com/cdn/shop/articles/tikka_masala_pizza-1694014914105_1200x.jpg?v=1694568363"
                                 )
                             ),
                             Triple(
                                 "Cheeze Crust Supreme", "Loaded with bell peppers, onions, and olives",
                                 Pair(
-                                    17.99,
+                                    1799,
                                     "https://www.allrecipes.com/thmb/ofh4mVETQPBbcOb4uCFQr92cqb4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/2612551-cheesy-crust-skillet-pizza-The-Gruntled-Gourmand-1x1-1-f9a328af9dfe487a9fc408f581927696.jpg"
                                 )
                             )
@@ -423,14 +425,14 @@ fun Application.seedDatabase() {
                             Triple(
                                 "Classic Cheeseburger", "Juicy beef patty with cheddar cheese",
                                 Pair(
-                                    10.99,
+                                    1099,
                                     "https://rhubarbandcod.com/wp-content/uploads/2022/06/The-Classic-Cheeseburger-1.jpg"
                                 )
                             ),
                             Triple(
                                 "Veggie Burger", "Grilled veggie patty with avocado",
                                 Pair(
-                                    9.99,
+                                    999,
                                     "https://www.foodandwine.com/thmb/pwFie7NRkq4SXMDJU6QKnUKlaoI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Ultimate-Veggie-Burgers-FT-Recipe-0821-5d7532c53a924a7298d2175cf1d4219f.jpg"
                                 )
                             )

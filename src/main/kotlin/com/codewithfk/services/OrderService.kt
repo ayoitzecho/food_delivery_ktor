@@ -3,12 +3,16 @@ package com.codewithfk.services
 import com.codewithfk.database.*
 import com.codewithfk.model.*
 import com.codewithfk.utils.StripeUtils
+import com.codewithfk.utils.formatUsd
+import com.codewithfk.utils.percentOf
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.util.*
 
 object OrderService {
+    private const val TAX_PERCENT = 10
+    private const val DELIVERY_FEE_CENTS = 100L
 
     fun getCheckoutDetails(userId: UUID): CheckoutModel {
         return transaction {
@@ -17,10 +21,10 @@ object OrderService {
 
             if (cartItems.empty()) {
                 return@transaction CheckoutModel(
-                    subTotal = 0.0,
-                    totalAmount = 0.0,
-                    tax = 0.0,
-                    deliveryFee = 0.0
+                    subTotal = 0,
+                    totalAmount = 0,
+                    tax = 0,
+                    deliveryFee = 0
                 )
             }
 
@@ -28,11 +32,11 @@ object OrderService {
                 val quantity = it[CartTable.quantity]
                 val price = MenuItemsTable.select { MenuItemsTable.id eq it[CartTable.menuItemId] }
                     .single()[MenuItemsTable.price]
-                quantity * price
+                quantity.toLong() * price
             }
 
-            val tax = totalAmount * 0.1
-            val deliveryFee = 1.0
+            val tax = percentOf(totalAmount, TAX_PERCENT)
+            val deliveryFee = DELIVERY_FEE_CENTS
             val total = totalAmount + tax + deliveryFee
 
             CheckoutModel(
@@ -73,7 +77,7 @@ object OrderService {
                 val quantity = it[CartTable.quantity]
                 val price = MenuItemsTable.select { MenuItemsTable.id eq it[CartTable.menuItemId] }
                     .single()[MenuItemsTable.price]
-                quantity * price
+                quantity.toLong() * price
             }
 
             // Create order
@@ -98,7 +102,7 @@ object OrderService {
             NotificationService.createNotification(
                 userId = restaurantOwnerId,
                 title = "New Order Received",
-                message = "New order #${orderId.toString().take(8)} worth $${totalAmount} is waiting for acceptance",
+                message = "New order #${orderId.toString().take(8)} worth ${formatUsd(totalAmount)} is waiting for acceptance",
                 type = "order",
                 orderId = orderId
             )

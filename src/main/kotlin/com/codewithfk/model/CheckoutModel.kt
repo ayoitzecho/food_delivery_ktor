@@ -2,10 +2,11 @@ package com.codewithfk.model
 
 import kotlinx.serialization.Serializable
 
+/** All amounts are in cents. */
 @Serializable
 data class CheckoutModel(
-    val subTotal: Double,
-    val totalAmount: Double,
-    val tax: Double,
-    val deliveryFee: Double
+    val subTotal: Long,
+    val totalAmount: Long,
+    val tax: Long,
+    val deliveryFee: Long
 )

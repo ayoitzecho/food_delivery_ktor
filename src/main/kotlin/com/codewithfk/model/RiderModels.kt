@@ -16,7 +16,7 @@ data class DeliveryRequest(
     val orderId: String,
     val restaurantLocation: Location,
     val customerLocation: Location,
-    val estimatedEarning: Double,
+    val estimatedEarning: Long, // Cents
     val distance: Double,
     val status: String // PENDING, ACCEPTED, REJECTED
 )
@@ -49,9 +49,9 @@ data class AvailableDelivery(
     val restaurantName: String,
     val restaurantAddress: String,
     val customerAddress: String,
-    val orderAmount: Double,
+    val orderAmount: Long, // Cents
     val estimatedDistance: Double,
-    val estimatedEarning: Double,
+    val estimatedEarning: Long, // Cents
     val createdAt: String
 )
 
@@ -77,8 +77,8 @@ data class RiderDelivery(
     val restaurant: RestaurantDetail,
     val customer: CustomerAddress,
     val items: List<OrderItemDetail>,
-    val totalAmount: Double,
-    val estimatedEarning: Double,
+    val totalAmount: Long, // Cents
+    val estimatedEarning: Long, // Cents
     val createdAt: String,
     val updatedAt: String
 )
@@ -109,5 +109,5 @@ data class OrderItemDetail(
     val id: String,
     val name: String,
     val quantity: Int,
-    val price: Double
+    val price: Int // Cents
 ) 

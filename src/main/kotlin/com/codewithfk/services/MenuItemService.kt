@@ -46,7 +46,7 @@ object MenuItemService {
             MenuItemsTable.update({ MenuItemsTable.id eq itemId }) {row->
                 updatedFields["name"]?.let { row[MenuItemsTable.name] = it as String }
                 updatedFields["description"]?.let { row[MenuItemsTable.description] = it as String }
-                updatedFields["price"]?.let { row[MenuItemsTable.price] = it as Double }
+                updatedFields["price"]?.let { row[MenuItemsTable.price] = it as Int }
                 updatedFields["imageUrl"]?.let { row[MenuItemsTable.imageUrl] = it as String }
                 updatedFields["arModelUrl"]?.let { row[MenuItemsTable.arModelUrl] = it as String }
             } > 0

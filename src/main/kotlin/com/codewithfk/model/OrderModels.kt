@@ -17,7 +17,7 @@ data class Order(
     val status: String,
     val paymentStatus: String,
     val stripePaymentIntentId: String?,
-    val totalAmount: Double,
+    val totalAmount: Long, // Cents
     val items: List<OrderItem>? = null,
     val restaurant: Restaurant? = null,
     val createdAt: String,

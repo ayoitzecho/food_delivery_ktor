@@ -23,7 +23,7 @@ object PaymentService {
         try {
             // Get cart total
             val checkoutDetails = OrderService.getCheckoutDetails(userId)
-            val amountInCents = (checkoutDetails.totalAmount * 100).toLong()
+            val amountInCents = checkoutDetails.totalAmount
 
             // Get or create customer
             val customer = getOrCreateCustomer(userId)
@@ -128,7 +128,7 @@ object PaymentService {
         try {
             // Get cart total
             val checkoutDetails = OrderService.getCheckoutDetails(userId)
-            val amountInCents = (checkoutDetails.totalAmount * 100).toLong()
+            val amountInCents = checkoutDetails.totalAmount
 
             // Get or create customer
             val customer = getOrCreateCustomer(userId)

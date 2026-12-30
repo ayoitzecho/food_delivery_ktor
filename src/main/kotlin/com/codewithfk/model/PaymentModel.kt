@@ -15,7 +15,7 @@ data class PaymentIntentResponse(
     val customerId: String,
     val ephemeralKeySecret: String,
     val publishableKey: String,
-    val amount: Long,
+    val amount: Long, // Cents
     val currency: String = "usd",
     val status: String
 )

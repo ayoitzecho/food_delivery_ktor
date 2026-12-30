@@ -4,12 +4,9 @@ import com.codewithfk.database.*
 import com.codewithfk.model.*
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
-import org.jetbrains.exposed.sql.SqlExpressionBuilder.times
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.time.LocalDateTime
 import java.util.*
-import org.jetbrains.exposed.sql.DoubleColumnType
-import org.jetbrains.exposed.sql.ExpressionAlias
 
 object RestaurantOwnerService {
     fun getRestaurantOrders(ownerId: UUID, status: String? = null): List<Order> {
@@ -105,7 +102,9 @@ object RestaurantOwnerService {
 
             val totalOrders = orders.size
             val totalRevenue = orders.sumOf { it[OrdersTable.totalAmount] }
-            val averageOrderValue = if (totalOrders > 0) totalRevenue / totalOrders else 0.0
+            val averageOrderValue = if (totalOrders > 0) {
+                (totalRevenue + totalOrders / 2) / totalOrders // Rounded to a whole cent
+            } else 0L
 
             // Calculate orders by status
             val ordersByStatus = OrdersTable
@@ -117,28 +116,26 @@ object RestaurantOwnerService {
                 }
 
             // Calculate popular items with proper join and grouping
-            val revenueColumn = (OrderItemsTable.quantity.sum().castTo<Double>(DoubleColumnType()) * MenuItemsTable.price)
-                .alias("total_revenue")
-
             val popularItems = (OrderItemsTable
                 .join(MenuItemsTable, JoinType.INNER)
                 .join(OrdersTable, JoinType.INNER, OrderItemsTable.orderId, OrdersTable.id)
                 .slice(
                     MenuItemsTable.id,
                     MenuItemsTable.name,
-                    OrderItemsTable.quantity.sum(),
-                    revenueColumn
+                    MenuItemsTable.price,
+                    OrderItemsTable.quantity.sum()
                 )
                 .select { OrdersTable.restaurantId eq restaurantId }
                 .groupBy(MenuItemsTable.id, MenuItemsTable.name, MenuItemsTable.price)
                 .orderBy(OrderItemsTable.quantity.sum(), SortOrder.DESC)
                 .limit(10)
                 .map {
+                    val quantity = it[OrderItemsTable.quantity.sum()] ?: 0
                     PopularItem(
                         id = it[MenuItemsTable.id].toString(),
                         name = it[MenuItemsTable.name],
-                        totalOrders = it[OrderItemsTable.quantity.sum()]?.toInt() ?: 0,
-                        revenue = it[revenueColumn].toDouble() ?: 0.0
+                        totalOrders = quantity,
+                        revenue = quantity.toLong() * it[MenuItemsTable.price]
                     )
                 })
 
@@ -158,7 +155,7 @@ object RestaurantOwnerService {
                 .map {
                     DailyRevenue(
                         date = it[OrdersTable.createdAt].toString(),
-                        revenue = it[OrdersTable.totalAmount.sum()]?.toDouble() ?: 0.0,
+                        revenue = it[OrdersTable.totalAmount.sum()] ?: 0L,
                         orders = it[OrdersTable.id.count()].toInt()
                     )
                 }

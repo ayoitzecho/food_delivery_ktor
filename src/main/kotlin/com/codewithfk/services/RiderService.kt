@@ -3,6 +3,7 @@ package com.codewithfk.services
 import com.codewithfk.database.*
 import com.codewithfk.model.*
 import com.codewithfk.services.OrderService.getOrderAddress
+import com.codewithfk.utils.percentOf
 import com.google.maps.DirectionsApi
 import com.google.maps.model.TravelMode
 import org.jetbrains.exposed.sql.*
@@ -410,13 +411,14 @@ object RiderService {
         }
     }
 
-    private fun calculateEarnings(distance: Double, orderAmount: Double): Double {
+    /** In cents, like [orderAmount]. [distance] is in kilometers. */
+    private fun calculateEarnings(distance: Double, orderAmount: Long): Long {
         // Basic earnings calculation
-        val baseRate = 2.0 // Base rate in dollars
-        val perKmRate = 0.5 // Rate per kilometer
-        val orderPercentage = 0.05 // 5% of order amount
+        val baseRate = 200 // Base rate in cents
+        val perKmRate = 50 // Cents per kilometer
+        val orderPercentage = 5 // Percent of the order amount
         
-        return baseRate + (distance * perKmRate) + (orderAmount * orderPercentage)
+        return baseRate + (distance * perKmRate).roundToLong() + percentOf(orderAmount, orderPercentage)
     }
 
     fun getActiveDeliveries(riderId: UUID): List<RiderDelivery> {
